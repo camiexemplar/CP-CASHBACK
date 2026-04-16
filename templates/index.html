@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Awareness 2026</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --primary-green: #00ff88;
+            --text-gray: #8b949e;
+            --border-color: #30363d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #c9d1d9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .badge {
+            background-color: #00ff8822;
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            border: 1px solid var(--primary-green);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        h1 { font-size: 28px; margin: 0; color: white; }
+        h2 { font-size: 18px; color: var(--primary-green); margin-top: 40px; text-align: left; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;}
+        .subtitle { color: var(--text-gray); font-size: 14px; margin-bottom: 30px; }
+
+        .context-box {
+            background: #00ff8805;
+            border-left: 3px solid var(--primary-green);
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 25px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .context-box h3 { color: var(--primary-green); font-size: 16px; margin-top: 0; }
+        .context-box p { font-size: 13px; line-height: 1.5; color: #8b949e; margin-bottom: 0; }
+
+        .rules { text-align: left; margin-bottom: 25px; }
+        .rules h4 { color: var(--primary-green); font-size: 14px; margin-bottom: 10px; }
+        .rules ul { list-style: none; padding: 0; margin: 0; }
+        .rules li { font-size: 13px; margin-bottom: 6px; color: #8b949e; }
+        .rules li::before { content: "• "; color: var(--primary-green); }
+
+        .input-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 11px; color: var(--text-gray); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        input[type="text"] {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-green);
+            color: #0d1117;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .log-msg { margin-top: 20px; font-size: 13px; color: var(--primary-green); }
+
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 12px; text-align: left; }
+        th { color: var(--primary-green); border-bottom: 1px solid var(--border-color); padding: 10px 5px; }
+        td { padding: 10px 5px; border-bottom: 1px solid #21262d; }
+        
+        .footer-link { display: block; margin-top: 25px; color: var(--text-gray); text-decoration: none; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="badge">Fidelidade & Bônus</div>
+    <h1>Eco-Awareness 2026</h1>
+    <p class="subtitle">Programa de Cashback Progressivo</p>
+
+    <div class="context-box">
+        <h3>Contexto do Desafio (Estória)</h3>
+        <p>"Como analista financeiro de engajamento do Eco-Awareness..."<br><br>
+        Sustentabilidade requer recompensas a longo prazo. O programa "Cashback Progressivo" mantém a comunidade engajada.</p>
+    </div>
+
+    <div class="rules">
+        <h4>Regras de Negócio</h4>
+        <ul>
+            <li>Utilizar <b>Cursor Explícito</b> para status PRESENT.</li>
+            <li>Contagem de presenças totais dentro do loop.</li>
+            <li>Escalonamento: 25% (>3), 20% (VIP), 10% (Piso).</li>
+        </ul>
+    </div>
+
+    <form method="POST">
+        <div class="input-group">
+            <label>ID do Evento Finalizado</label>
+            <input type="text" name="evento_id" placeholder="Ex: 3" required>
+        </div>
+        <button type="submit" class="btn-submit">Distribuir Créditos de Cashback</button>
+    </form>
+
+    {% if mensagem %}
+        <div class="log-msg">{{ mensagem }}</div>
+    {% endif %}
+
+    <h2>Dashboard de Saldos</h2>
+    {% if usuarios %}
+    <table>
+        <thead>
+            <tr>
+                <th>Usuário</th>
+                <th>Saldo</th>
+                <th>Presenças</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u[0] }}</td>
+                <td>R$ {{ "%.2f"|format(u[2]) }}</td>
+                <td>{{ u[5] }}</td>
+                <td>{{ u[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <h2>Log de Auditoria</h2>
+    {% if auditoria %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID Log</th>
+                <th>ID Inscrição</th>
+                <th>Motivo</th>
+                <th>Data/Hora</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in auditoria %}
+            <tr>
+                <td>#{{ log[0] }}</td>
+                <td>#{{ log[1] }}</td>
+                <td>{{ log[2] }}</td>
+                <td>{{ log[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="subtitle" style="text-align: left; margin-top: 10px;">Nenhum log de auditoria encontrado.</p>
+    {% endif %}
+
+    <a href="#" class="footer-link">← Voltar ao Portal de Desafios</a>
+</div>
+
+</body>
+</html>
